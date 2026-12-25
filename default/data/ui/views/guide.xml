@@ -1,0 +1,376 @@
+<dashboard version="2" theme="dark">
+    <label>Guide</label>
+    <description>Do not rewrite what Splunk already ships.</description>
+    <definition><![CDATA[
+{
+  "title": "Guide",
+  "description": "Do not rewrite what Splunk already ships.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/rules_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/decide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/decide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/guide_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/app_book.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Guide\nDo not rewrite what Splunk already ships.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/docs/dataflow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_11": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### 1. Export your rules\n- **Microsoft Sentinel**: Analytics, select the rules, Export (JSON).\n- **Elastic**: Detection rules, select, Export (NDJSON).\n- **QRadar**: the API /api/analytics/rules (JSON). It gives names, not the logic.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_13": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### 2. Load the file\nSettings, **Add Data**, Upload. Choose the source type **siem:rules:export** and the index **main**.\n\nThen run the report **SM Collect - Imported rules**, or wait one hour.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_14": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### 3. Read the proposal\n- **Use the Splunk detection**: a detection with the same subject exists. Compare, then turn it on.\n- **Translated: test it**: simple KQL, fully translated.\n- **Finish the translation**: a part is left, named in the table.\n- **Write by hand**: EQL, joins, or no query in the export.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_17": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### Know its limits\n- The match uses names, ATT&CK techniques and values. It proposes, you decide.\n- KQL is translated for: where, extend, project, summarize, distinct, top, sort, take, count. Joins and sub-queries are not.\n- Test each search before you schedule it. The app creates no detection.\n\nThe searches look in these indexes. Change the macro if your data is elsewhere.\n\n**sm_source**: main.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    }
+  },
+  "dataSources": {},
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {}
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1154,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 264,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 382,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 470
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 178,
+          "w": 1368,
+          "h": 446
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 650,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 656,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 650,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 656,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 892,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 898,
+          "w": 665,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 892,
+          "w": 695,
+          "h": 230
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 741,
+          "y": 898,
+          "w": 665,
+          "h": 220
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

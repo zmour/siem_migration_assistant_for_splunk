@@ -1,0 +1,472 @@
+<dashboard version="2" theme="dark">
+    <label>Decide</label>
+    <description>Follow each rule to the end: done, in progress, or dropped because nobody needs it.</description>
+    <definition><![CDATA[
+{
+  "title": "Decide",
+  "description": "Follow each rule to the end: done, in progress, or dropped because nobody needs it.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/rules_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/decide_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/decide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/app_plan.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Decide\nFollow each rule to the end: done, in progress, or dropped because nobody needs it.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "width": 330
+          },
+          "Rule": {
+            "width": 330
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "save"
+      },
+      "title": "Result of the form above",
+      "description": "Keep Dry run to check, then choose Apply and Submit",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Rule": {
+            "width": 330
+          },
+          "Decision": {
+            "rowBackgroundColors": "> table | seriesByName(\"Decision\") | matchValue(bg_decision)",
+            "rowColors": "> table | seriesByName(\"Decision\") | matchValue(fg_decision)"
+          },
+          "Proposal": {
+            "width": 210,
+            "rowBackgroundColors": "> table | seriesByName(\"Proposal\") | matchValue(bg_plan)",
+            "rowColors": "> table | seriesByName(\"Proposal\") | matchValue(fg_plan)"
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Decisions",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_decision": [
+          {
+            "match": "To do",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "In progress",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Done",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Dropped",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_decision": [
+          {
+            "match": "To do",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "In progress",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Done",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Dropped",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "save": {
+      "type": "ds.search",
+      "name": "save",
+      "options": {
+        "query": "| makeresults\n| eval name=trim($p_name|s$), decision=$p_dec|s$, owner=if($p_owner|s$=\"-\",\"\",$p_owner|s$), note=if($p_note|s$=\"-\",\"\",$p_note|s$), updated=now(), updated_by=$env:user|s$\n| lookup sm_rules name OUTPUT platform\n| eval platform=mvindex(platform,0), problem=case(name=\"\" OR name=\"-\",\"Enter a rule, as written in the tables\",isnull(platform),\"Unknown rule\",decision=\"Dropped\" AND note=\"\",\"Say in Note why nobody needs it\")\n| appendpipe\n    [ where isnull(problem) AND $p_mode|s$=\"apply\"\n    | eval k=md5(platform.name)\n    | table k name platform decision owner note updated updated_by\n    | outputlookup append=true key_field=k sm_decisions\n    | where false() ]\n| eval result=case(isnotnull(problem),\"Not saved: \".problem,$p_mode|s$=\"apply\",\"Saved\",true(),\"Dry run: nothing was written. Choose Apply, then Submit\")\n| table result name platform decision owner note\n| rename result AS \"Result\", name AS \"Rule\", platform AS \"Platform\", decision AS \"Decision\", owner AS \"Owner\", note AS \"Note\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.search",
+      "name": "list",
+      "options": {
+        "query": "| `sm_all`\n| where decision!=\"To do\"\n| table name platform decision owner note plan\n| rename name AS \"Rule\", platform AS \"Platform\", decision AS \"Decision\", owner AS \"Owner\", note AS \"Note\", plan AS \"Proposal\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_name": {
+      "type": "input.text",
+      "title": "Rule",
+      "options": {
+        "token": "p_name",
+        "defaultValue": "-"
+      }
+    },
+    "in_dec": {
+      "type": "input.dropdown",
+      "title": "Decision",
+      "options": {
+        "token": "p_dec",
+        "defaultValue": "In progress",
+        "items": [
+          {
+            "label": "To do",
+            "value": "To do"
+          },
+          {
+            "label": "In progress",
+            "value": "In progress"
+          },
+          {
+            "label": "Done",
+            "value": "Done"
+          },
+          {
+            "label": "Dropped",
+            "value": "Dropped"
+          }
+        ]
+      }
+    },
+    "in_owner": {
+      "type": "input.text",
+      "title": "Owner",
+      "options": {
+        "token": "p_owner",
+        "defaultValue": "-"
+      }
+    },
+    "in_note": {
+      "type": "input.text",
+      "title": "Note",
+      "options": {
+        "token": "p_note",
+        "defaultValue": "-"
+      }
+    },
+    "in_mode": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "p_mode",
+        "defaultValue": "dry",
+        "items": [
+          {
+            "label": "Dry run",
+            "value": "dry"
+          },
+          {
+            "label": "Apply",
+            "value": "apply"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "p_name": {
+          "value": "-"
+        },
+        "p_dec": {
+          "value": "In progress"
+        },
+        "p_owner": {
+          "value": "-"
+        },
+        "p_note": {
+          "value": "-"
+        },
+        "p_mode": {
+          "value": "dry"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 864,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 264,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 382,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 190
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 370,
+          "w": 1400,
+          "h": 460
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_name",
+      "in_dec",
+      "in_owner",
+      "in_note",
+      "in_mode"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

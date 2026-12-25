@@ -1,0 +1,416 @@
+<dashboard version="2" theme="dark">
+    <label>Rules</label>
+    <description>The original query, the SPL proposal, and the closest detection of Splunk.</description>
+    <definition><![CDATA[
+{
+  "title": "One rule in detail",
+  "description": "The original query, the SPL proposal, and the closest detection of Splunk.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/rules_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/decide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/decide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/app_search.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## One rule in detail\nThe original query, the SPL proposal, and the closest detection of Splunk.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Rule": {
+            "width": 330
+          },
+          "Proposal": {
+            "width": 210,
+            "rowBackgroundColors": "> table | seriesByName(\"Proposal\") | matchValue(bg_plan)",
+            "rowColors": "> table | seriesByName(\"Proposal\") | matchValue(fg_plan)"
+          },
+          "Closest Splunk detection": {
+            "width": 330
+          },
+          "To do by hand": {
+            "width": 330
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Rules",
+      "description": "Click a rule",
+      "eventHandlers": [
+        {
+          "type": "drilldown.setToken",
+          "options": {
+            "tokens": [
+              {
+                "token": "node",
+                "key": "row.Rule.value"
+              }
+            ]
+          }
+        }
+      ],
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Original query": {
+            "width": 670
+          },
+          "SPL": {
+            "width": 670
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "detail"
+      },
+      "title": "Before and after",
+      "description": "Selected: $node$. The field names are mapped to the CIM: check them on your data",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| `sm_all`\n| search plan=$plan|s$ name=$txt|s$",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| sort 500 name\n| table name plan platform severity match match_score to_do\n| rename name AS \"Rule\", plan AS \"Proposal\", platform AS \"Platform\", severity AS \"Severity\", match AS \"Closest Splunk detection\", match_score AS \"Match (%)\", to_do AS \"To do by hand\""
+      }
+    },
+    "detail": {
+      "type": "ds.chain",
+      "name": "detail",
+      "options": {
+        "extend": "base",
+        "query": "| where name=$node|s$\n| table query spl\n| rename query AS \"Original query\", spl AS \"SPL\""
+      }
+    }
+  },
+  "inputs": {
+    "in_plan": {
+      "type": "input.dropdown",
+      "title": "Proposal",
+      "options": {
+        "token": "plan",
+        "defaultValue": "*",
+        "items": [
+          {
+            "label": "All",
+            "value": "*"
+          },
+          {
+            "label": "Use the Splunk detection",
+            "value": "Use the Splunk detection"
+          },
+          {
+            "label": "Translated: test it",
+            "value": "Translated: test it"
+          },
+          {
+            "label": "Finish the translation",
+            "value": "Finish the translation"
+          },
+          {
+            "label": "Write by hand",
+            "value": "Write by hand"
+          }
+        ]
+      }
+    },
+    "in_text": {
+      "type": "input.text",
+      "title": "Name (* allowed)",
+      "options": {
+        "token": "txt",
+        "defaultValue": "*"
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "plan": {
+          "value": "*"
+        },
+        "txt": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1074,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 264,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 382,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 400
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 580,
+          "w": 1400,
+          "h": 460
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_plan",
+      "in_text"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

@@ -1,0 +1,1138 @@
+<dashboard version="2" theme="dark">
+    <label>Progress</label>
+    <description>Width before: rules of the old SIEM. Width after: rules that still need work.</description>
+    <definition><![CDATA[
+{
+  "title": "Migration of your detections",
+  "description": "Width before: rules of the old SIEM. Width after: rules that still need work.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/rules_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/decide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/decide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/siem_migration_assistant_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/app_swap.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Migration of your detections\nWidth before: rules of the old SIEM. Width after: rules that still need work.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/check.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Closed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "%",
+        "numberPrecision": 1,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_progress"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_13": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_14": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Rules imported",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_rules"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_17": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/star.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_18": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Already in Splunk",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_reuse"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_20": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_21": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/swap.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_22": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Translated",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_translated"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_24": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_25": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/plan.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_26": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "By hand",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_27": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_hand"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_28": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_29": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/siem_migration_assistant_for_splunk/icons/rocket.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_30": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Done or dropped",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_31": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#EA580C",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#EA580C",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_closed"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_32": {
+      "type": "siem_migration_assistant_for_splunk.scene3d",
+      "options": {
+        "backgroundColor": "#171A20"
+      },
+      "dataSources": {
+        "primary": "scene"
+      },
+      "title": "Work before and after",
+      "description": "Click a pipe",
+      "eventHandlers": [
+        {
+          "type": "drilldown.setToken",
+          "options": {
+            "tokens": [
+              {
+                "token": "node",
+                "key": "value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_33": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "showDonutHole": true,
+        "labelDisplay": "valuesAndPercentage",
+        "seriesColorsByField": {
+          "Use the Splunk detection": "#53A051",
+          "Translated: test it": "#7AA2FF",
+          "Finish the translation": "#F8BE34",
+          "Write by hand": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "plans"
+      },
+      "title": "Proposals"
+    },
+    "viz_34": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "To do": "#DC4E41",
+          "In progress": "#F8BE34",
+          "Done": "#53A051",
+          "Dropped": "#64748B"
+        }
+      },
+      "dataSources": {
+        "primary": "dec"
+      },
+      "title": "Decisions by platform"
+    },
+    "viz_35": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Proposal": {
+            "width": 210,
+            "rowBackgroundColors": "> table | seriesByName(\"Proposal\") | matchValue(bg_plan)",
+            "rowColors": "> table | seriesByName(\"Proposal\") | matchValue(fg_plan)"
+          },
+          "Decision": {
+            "rowBackgroundColors": "> table | seriesByName(\"Decision\") | matchValue(bg_decision)",
+            "rowColors": "> table | seriesByName(\"Decision\") | matchValue(fg_decision)"
+          },
+          "Rule": {
+            "width": 330
+          },
+          "Closest Splunk detection": {
+            "width": 330
+          },
+          "To do by hand": {
+            "width": 330
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Rules",
+      "description": "Selected: $node$",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_plan": [
+          {
+            "match": "Use the Splunk detection",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Translated: test it",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Finish the translation",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Write by hand",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_decision": [
+          {
+            "match": "To do",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "In progress",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Done",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Dropped",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_decision": [
+          {
+            "match": "To do",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "In progress",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Done",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Dropped",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "history": {
+      "type": "ds.search",
+      "name": "history",
+      "options": {
+        "query": "| inputlookup sm_history\n| sort 0 day\n| tail 60",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "k_progress": {
+      "type": "ds.chain",
+      "name": "k_progress",
+      "options": {
+        "extend": "history",
+        "query": "| table day progress\n| rename progress AS value"
+      }
+    },
+    "k_rules": {
+      "type": "ds.chain",
+      "name": "k_rules",
+      "options": {
+        "extend": "history",
+        "query": "| table day rules\n| rename rules AS value"
+      }
+    },
+    "k_reuse": {
+      "type": "ds.chain",
+      "name": "k_reuse",
+      "options": {
+        "extend": "history",
+        "query": "| table day reuse\n| rename reuse AS value"
+      }
+    },
+    "k_translated": {
+      "type": "ds.chain",
+      "name": "k_translated",
+      "options": {
+        "extend": "history",
+        "query": "| table day translated\n| rename translated AS value"
+      }
+    },
+    "k_hand": {
+      "type": "ds.chain",
+      "name": "k_hand",
+      "options": {
+        "extend": "history",
+        "query": "| table day hand\n| rename hand AS value"
+      }
+    },
+    "k_closed": {
+      "type": "ds.chain",
+      "name": "k_closed",
+      "options": {
+        "extend": "history",
+        "query": "| table day closed\n| rename closed AS value"
+      }
+    },
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| `sm_all`",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "scene": {
+      "type": "ds.chain",
+      "name": "scene",
+      "options": {
+        "extend": "base",
+        "query": "| eval tactic=if(technique=\"\",\"No technique\",mvindex(split(technique,\", \"),0)), sev0=if(severity=\"\",\"none\",severity)\n| stats count as before sum(eval(if((plan=\"Write by hand\" OR plan=\"Finish the translation\") AND decision!=\"Done\" AND decision!=\"Dropped\",1,0))) as after by platform sev0\n| eval id=platform.\" - \".sev0, flag=0, note=\"Rules: \".before.\", still to write: \".after\n| sort 8 - before\n| table id before after flag note"
+      }
+    },
+    "plans": {
+      "type": "ds.chain",
+      "name": "plans",
+      "options": {
+        "extend": "base",
+        "query": "| stats count by plan\n| table plan count"
+      }
+    },
+    "dec": {
+      "type": "ds.chain",
+      "name": "dec",
+      "options": {
+        "extend": "base",
+        "query": "| chart count over platform by decision"
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| where $node|s$=\"*\" OR like($node|s$,platform.\" - %\") AND $node|s$=platform.\" - \".if(severity=\"\",\"none\",severity)\n| sort 500 - match_score\n| table plan decision platform name severity technique match match_score match_on to_do\n| rename plan AS \"Proposal\", decision AS \"Decision\", platform AS \"Platform\", name AS \"Rule\", severity AS \"Severity\", technique AS \"Technique\", match AS \"Closest Splunk detection\", match_score AS \"Match (%)\", match_on AS \"Already on\", to_do AS \"To do by hand\""
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1326,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 264,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 382,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 972,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 998,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_27",
+        "type": "block",
+        "position": {
+          "x": 966,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_28",
+        "type": "block",
+        "position": {
+          "x": 1195,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_29",
+        "type": "block",
+        "position": {
+          "x": 1207,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_30",
+        "type": "block",
+        "position": {
+          "x": 1233,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_31",
+        "type": "block",
+        "position": {
+          "x": 1201,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_32",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 520
+        }
+      },
+      {
+        "item": "viz_33",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 252
+        }
+      },
+      {
+        "item": "viz_34",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 560,
+          "w": 460,
+          "h": 258
+        }
+      },
+      {
+        "item": "viz_35",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 832,
+          "w": 1400,
+          "h": 460
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
